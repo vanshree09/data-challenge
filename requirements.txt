@@ -1,0 +1,12 @@
+# Tested with Python 3.9.2 on Windows 10.
+# pip install -r requirements.txt
+
+# Ingestion (fetch_daily_history.py)
+requests>=2.25.1
+pandas>=1.2.4
+duckdb==1.4.5
+tzdata>=2024.1        # time zone data for zoneinfo (Australia/Sydney) on Windows
+
+# Transformation (dbt project)
+dbt-core==1.10.23
+dbt-duckdb==1.10.0

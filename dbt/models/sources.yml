@@ -1,0 +1,61 @@
+version: 2
+
+# Bronze API tables written by fetch_daily_history.py.
+# Reference tables (parameter sheet, locations, weather codes) are dbt seeds - see
+# seeds/schema.yml. Models use ref() for those, not source().
+
+sources:
+  - name: loop_weather
+    description: Raw API tables written by fetch_daily_history.py
+    schema: main_bronze
+    tables:
+      - name: ext_daily_history_soil_data
+        description: Daily soil history per location (Open-Meteo, 'Soil' parameters)
+        data_tests: &history_pk_tests
+          - unique:
+              column_name: "\"location name\" || '|' || cast(daily_time as varchar)"
+        columns: &history_pk_columns
+          - name: location name
+            quote: true
+            data_tests: [not_null]
+          - name: daily_time
+            data_tests: [not_null]
+
+      - name: ext_daily_history_heat_data
+        description: Daily heat history per location (Open-Meteo, 'Heat' parameters)
+        data_tests: *history_pk_tests
+        columns: *history_pk_columns
+
+      - name: ext_daily_history_water_data
+        description: Daily water history per location (Open-Meteo, 'Water' parameters)
+        data_tests: *history_pk_tests
+        columns: *history_pk_columns
+
+      - name: ext_daily_history_wind_data
+        description: Daily wind history per location (Open-Meteo, 'Wind' parameters)
+        data_tests: *history_pk_tests
+        columns: *history_pk_columns
+
+      - name: ext_daily_history_overview_data
+        description: Daily overview history per location (Open-Meteo, 'Daily Overview' parameters)
+        data_tests: *history_pk_tests
+        columns:
+          - name: location name
+            quote: true
+            description: Must match a location in the victoria_locations seed.
+            data_tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: ref('victoria_locations')
+                    field: '"location name"'
+          - name: daily_time
+            data_tests: [not_null]
+
+      - name: ext_daily_history_run_log
+        description: One row per table per successful fetch_daily_history.py run
+        columns:
+          - name: table_name
+            data_tests: [not_null]
+          - name: run_date
+            data_tests: [not_null]

@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dim_location
+    description: One row per Victorian location, from the victoria_locations seed.
+    columns:
+      - name: location_id
+        description: Surrogate key, MD5 hash of location_name. Stable across reloads.
+        data_tests: [unique, not_null]
+      - name: location_name
+        data_tests: [unique, not_null]
+
+  - name: dim_parameter
+    description: One row per API parameter, from the parameter_sheet seed.
+    columns:
+      - name: parameter_id
+        description: Surrogate key, MD5 hash of api_parameter. Stable across reloads.
+        data_tests: [unique, not_null]
+      - name: api_parameter
+        data_tests: [unique, not_null]
+
+  - name: dim_weather_code
+    description: WMO weather code lookup, from the ext_weather_codes seed.
+    columns:
+      - name: weather_code
+        data_tests: [unique, not_null]
+      - name: weather_description
+        data_tests: [not_null]
+
+  - name: stg_daily_overview
+    description: >
+      Daily overview per location per day. Primary key is (location_id, daily_time).
+      Daylight and sunshine are in hours, visibility in km.
+    data_tests:
+      - unique:
+          column_name: "location_id || '|' || cast(daily_time as varchar)"
+    columns:
+      - name: location_id
+        description: FK to dim_location. Null would mean a location missing from dim_location.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: location_name
+        description: Location name from dim_location.
+        data_tests: [not_null]
+      - name: daily_time
+        data_tests: [not_null]
+      - name: weather_code
+        description: Null on days the API returned no data.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_weather_code')
+                field: weather_code
+      - name: daylight_duration_hours
+        description: Daylight duration in hours (API gives seconds).
+      - name: sunshine_duration_hours
+        description: Sunshine duration in hours (API gives seconds).
+      - name: visibility_mean_km
+        description: Mean visibility in km (API gives metres).

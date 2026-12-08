@@ -1,0 +1,21 @@
+location name,latitude,longitude,latitude band,longitude band
+Mildura,-34.2,142.1,Northern Border / Murray,Far West
+Swan Hill,-35.3,143.6,Northern Border / Murray,West-Central
+Echuca,-36.1,144.7,Northern Border / Murray,East-Central
+Albury-Wodonga,-36.1,146.9,Northern Border / Murray,Far East
+Nhill,-36.3,141.6,Northern Plains / Wimmera,Far West
+St Arnaud,-36.6,143.3,Northern Plains / Wimmera,West-Central
+Shepparton,-36.4,145.4,Northern Plains / Wimmera,East-Central
+Omeo,-37.1,147.6,Northern Plains / Wimmera,Far East
+Horsham,-36.7,142.2,Central / Highlands,Far West
+Ballarat,-37.6,143.9,Central / Highlands,West-Central
+Melbourne,-37.8,145.0,Central / Highlands,East-Central
+Bairnsdale,-37.8,147.6,Central / Highlands,Far East
+Hamilton,-37.7,142.0,Southern Inland / Ranges,Far West
+Colac,-38.3,143.6,Southern Inland / Ranges,West-Central
+Traralgon,-38.2,146.5,Southern Inland / Ranges,East-Central
+Orbost,-37.7,148.5,Southern Inland / Ranges,Far East
+Portland,-38.3,141.6,Southern Coastline,Far West
+Warrnambool,-38.4,142.5,Southern Coastline,West-Central
+Wilsons Promontory,-39.1,146.4,Southern Coastline,East-Central
+Mallacoota,-37.6,149.8,Southern Coastline,Far East

@@ -1,0 +1,45 @@
+name: 'loop_data_challenge'
+version: '1.0.0'
+config-version: 2
+
+# Matches the profile in ./profiles.yml
+profile: 'loop_data_challenge'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# One schema per medallion layer. dbt names custom schemas
+# <profile schema>_<custom schema>, so with schema 'main' in profiles.yml these become
+# main_bronze, main_silver and main_gold. dbt creates them if they don't exist.
+
+# Reference data (bronze). Loaded with `dbt seed`; aliases keep the ext_ naming.
+# fetch_daily_history.py writes its API tables to the same main_bronze schema.
+seeds:
+  loop_data_challenge:
+    +schema: bronze
+    parameter_sheet:
+      +alias: ext_parameter_data
+    victoria_locations:
+      +alias: ext_victoria_locations
+    ext_weather_codes:
+      +column_types:
+        weather_code: integer
+        weather_description: varchar
+
+models:
+  loop_data_challenge:
+    +materialized: view
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table

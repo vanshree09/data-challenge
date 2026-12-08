@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fct_daily_outdoor_suitability
+    description: >
+      Daily outdoor suitability per location. Grain: one row per location per day.
+      Primary key is (location_id, date). Descriptive columns come from the dimensions.
+    data_tests:
+      - unique:
+          column_name: "location_id || '|' || cast(\"date\" as varchar)"
+    columns:
+      - name: location_id
+        description: FK to dim_location.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_location')
+                field: location_id
+      - name: date
+        data_tests: [not_null]
+      - name: weather_code
+        description: FK to dim_weather_code. Null on days the API returned no data.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_weather_code')
+                field: weather_code
+      - name: location_name
+        description: From dim_location.
+        data_tests: [not_null]
+      - name: weather_description
+        description: From dim_weather_code.
+      - name: feels_like_celsius
+        description: Mean apparent (feels-like) temperature, degC.
+      - name: sunrise
+        description: Time of day only.
+      - name: sunset
+        description: Time of day only.
+      - name: moonrise
+        description: Time of day only. Null on days with no moonrise.
+      - name: moonset
+        description: Time of day only. Null on days with no moonset.
+      - name: uv_index
+        description: Daily maximum UV index.
+      - name: visibility_mean_km
+      - name: suitability_label
+        description: poor / good / moderate / Unassigned - see rules in the model SQL.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['poor', 'good', 'moderate', 'Unassigned']

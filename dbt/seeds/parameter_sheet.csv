@@ -1,0 +1,64 @@
+Parameter,API parameter,Soil,Heat,Water,Wind,Daily Overview,Description
+Weather code,weather_code,N,N,N,N,Y,WMO code for the most severe weather condition of the day.
+Maximum Temperature (2 m),temperature_2m_max,Y,Y,N,N,Y,Highest air temperature of the day at 2 m.
+Minimum Temperature (2 m),temperature_2m_min,Y,Y,N,N,Y,Lowest air temperature of the day at 2 m.
+Mean Temperature (2 m),temperature_2m_mean,Y,Y,N,N,N,Average air temperature of the day at 2 m.
+Maximum Apparent Temperature (2 m),apparent_temperature_max,N,Y,N,N,N,"Highest feels-like temperature (wind chill, humidity, radiation)."
+Minimum Apparent Temperature (2 m),apparent_temperature_min,N,Y,N,N,N,Lowest feels-like temperature of the day.
+Mean Apparent Temperature (2 m),apparent_temperature_mean,N,Y,N,N,Y,Average feels-like temperature of the day.
+Mean Wet Bulb Temperature (2 m),wet_bulb_temperature_2m_mean,N,Y,Y,N,N,Average wet bulb temperature; a heat-stress indicator.
+Maximum Wet Bulb Temperature (2 m),wet_bulb_temperature_2m_max,N,Y,Y,N,N,Highest wet bulb temperature of the day.
+Minimum Wet Bulb Temperature (2 m),wet_bulb_temperature_2m_min,N,Y,Y,N,N,Lowest wet bulb temperature of the day.
+Mean Dewpoint (2 m),dew_point_2m_mean,N,Y,Y,N,N,Average temperature at which air becomes saturated.
+Maximum Dewpoint (2 m),dew_point_2m_max,N,Y,Y,N,N,Highest dewpoint of the day.
+Minimum Dewpoint (2 m),dew_point_2m_min,N,Y,Y,N,N,Lowest dewpoint of the day.
+Mean Relative Humidity (2 m),relative_humidity_2m_mean,N,N,Y,N,N,Average moisture in the air as a % of saturation.
+Maximum Relative Humidity (2 m),relative_humidity_2m_max,N,N,Y,N,N,Highest relative humidity of the day.
+Minimum Relative Humidity (2 m),relative_humidity_2m_min,N,N,Y,N,N,Lowest relative humidity of the day.
+Maximum Vapour Pressure Deficit,vapour_pressure_deficit_max,Y,Y,Y,N,N,Peak drying power of the air; higher means faster water loss.
+Growing Degree Days Base 0 Limit 50,growing_degree_days_base_0_limit_50,Y,Y,N,N,N,"Heat units for crop growth (base 0 °C, capped at 50 °C)."
+Reference Evapotranspiration (ET₀),et0_fao_evapotranspiration,Y,N,Y,N,N,FAO-56 water evaporated from a reference grass surface (mm).
+Reference Evapotranspiration Sum (ET₀),et0_fao_evapotranspiration_sum,Y,N,Y,N,N,Daily total of reference evapotranspiration (mm).
+Mean Leaf Wetness Probability,leaf_wetness_probability_mean,Y,N,Y,N,N,Average probability of wet leaves; used for crop disease risk.
+Precipitation Sum,precipitation_sum,Y,N,Y,N,N,"Total daily rain, showers and snowfall (mm)."
+Rain Sum,rain_sum,Y,N,Y,N,N,Daily rain from large-scale weather systems (mm).
+Showers Sum,showers_sum,N,N,Y,N,N,Daily convective shower rainfall (mm).
+Snowfall Sum,snowfall_sum,N,N,Y,N,N,Daily snowfall amount (cm).
+Snowfall Water Equivalent Sum,snowfall_water_equivalent_sum,Y,N,Y,N,N,Snowfall expressed as liquid water (mm).
+Precipitation Hours,precipitation_hours,N,N,Y,N,Y,Number of hours in the day with precipitation.
+Precipitation Probability Max,precipitation_probability_max,N,N,Y,N,N,Highest chance of precipitation in the day (%).
+Mean Precipitation Probability,precipitation_probability_mean,N,N,Y,N,N,Average chance of precipitation in the day (%).
+Minimum Precipitation Probability,precipitation_probability_min,N,N,Y,N,N,Lowest chance of precipitation in the day (%).
+Maximum Wind Speed (10 m),wind_speed_10m_max,N,N,N,Y,N,Highest wind speed of the day at 10 m.
+Mean Wind Speed (10 m),wind_speed_10m_mean,N,N,N,Y,N,Average wind speed of the day at 10 m.
+Minimum Wind Speed (10 m),wind_speed_10m_min,N,N,N,Y,N,Lowest wind speed of the day at 10 m.
+Maximum Wind Gusts (10 m),wind_gusts_10m_max,N,N,N,Y,N,Strongest wind gust of the day at 10 m.
+Mean Wind Gusts (10 m),wind_gusts_10m_mean,N,N,N,Y,N,Average wind gust speed of the day at 10 m.
+Minimum Wind Gusts (10 m),wind_gusts_10m_min,N,N,N,Y,N,Weakest wind gust speed of the day at 10 m.
+Dominant Wind Direction (10 m),wind_direction_10m_dominant,N,N,N,Y,N,Prevailing wind direction for the day (degrees).
+Mean Sea Level Pressure,pressure_msl_mean,N,N,N,Y,N,Average pressure reduced to sea level (hPa).
+Maximum Sea Level Pressure,pressure_msl_max,N,N,N,Y,N,Highest sea-level pressure of the day (hPa).
+Minimum Sea Level Pressure,pressure_msl_min,N,N,N,Y,N,Lowest sea-level pressure of the day (hPa).
+Mean Surface Pressure,surface_pressure_mean,N,N,N,Y,N,Average pressure at ground level (hPa).
+Maximum Surface Pressure,surface_pressure_max,N,N,N,Y,N,Highest ground-level pressure of the day (hPa).
+Minimum Surface Pressure,surface_pressure_min,N,N,N,Y,N,Lowest ground-level pressure of the day (hPa).
+Mean CAPE,cape_mean,N,Y,N,Y,N,Average convective energy available for storms (J/kg).
+Maximum CAPE,cape_max,N,Y,N,Y,N,Highest convective energy of the day (J/kg).
+Minimum CAPE,cape_min,N,Y,N,Y,N,Lowest convective energy of the day (J/kg).
+Maximum Updraft,updraft_max,N,N,N,Y,N,Strongest upward air movement of the day (m/s).
+Sunrise,sunrise,N,N,N,N,Y,Local time of sunrise.
+Sunset,sunset,N,N,N,N,Y,Local time of sunset.
+Daylight Duration,daylight_duration,N,N,N,N,Y,Seconds between sunrise and sunset.
+Sunshine Duration,sunshine_duration,N,Y,N,N,Y,Seconds of bright sunshine (direct radiation above 120 W/m²).
+Moonrise,moonrise,N,N,N,N,Y,Local time of moonrise.
+Moonset,moonset,N,N,N,N,Y,Local time of moonset.
+Moon Phase,moon_phase,N,N,N,N,Y,Lunar phase for the day.
+UV Index,uv_index_max,N,N,N,N,Y,"Highest UV index of the day, including clouds."
+UV Index Clear Sky,uv_index_clear_sky_max,N,N,N,N,N,Highest UV index of the day assuming a clear sky.
+Shortwave Radiation Sum,shortwave_radiation_sum,Y,Y,N,N,N,Total incoming solar energy for the day (MJ/m²).
+Mean Cloud Cover,cloud_cover_mean,N,N,N,N,N,Average share of sky covered by cloud (%).
+Maximum Cloud Cover,cloud_cover_max,N,N,N,N,N,Highest cloud cover of the day (%).
+Minimum Cloud Cover,cloud_cover_min,N,N,N,N,N,Lowest cloud cover of the day (%).
+Mean Visibility,visibility_mean,N,N,N,N,Y,Average horizontal viewing distance (m).
+Minimum Visibility,visibility_min,N,N,N,N,N,Lowest viewing distance of the day (m).
+Maximum Visibility,visibility_max,N,N,N,N,N,Highest viewing distance of the day (m).

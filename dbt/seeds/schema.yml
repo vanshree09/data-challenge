@@ -1,0 +1,51 @@
+version: 2
+
+seeds:
+  - name: parameter_sheet
+    description: >
+      Which Open-Meteo daily parameters belong to each table (Y/N per table column).
+      Also read by fetch_daily_history.py. Loaded as ext_parameter_data.
+    columns:
+      - name: API parameter
+        quote: true
+        data_tests: [unique, not_null]
+      - name: Soil
+        quote: true
+        data_tests: &yes_no
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Y', 'N']
+      - name: Heat
+        quote: true
+        data_tests: *yes_no
+      - name: Water
+        quote: true
+        data_tests: *yes_no
+      - name: Wind
+        quote: true
+        data_tests: *yes_no
+      - name: Daily Overview
+        quote: true
+        data_tests: *yes_no
+
+  - name: victoria_locations
+    description: >
+      Victorian locations with latitude, longitude and bands.
+      Also read by fetch_daily_history.py. Loaded as ext_victoria_locations.
+    columns:
+      - name: location name
+        quote: true
+        data_tests: [unique, not_null]
+      - name: latitude
+        data_tests: [not_null]
+      - name: longitude
+        data_tests: [not_null]
+
+  - name: ext_weather_codes
+    description: WMO weather code -> description lookup.
+    columns:
+      - name: weather_code
+        data_tests: [unique, not_null]
+      - name: weather_description
+        data_tests: [not_null]

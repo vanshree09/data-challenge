@@ -1,0 +1,12 @@
+# dbt connection for this project. dbt reads this file first when run from this folder,
+# so your global ~/.dbt/profiles.yml is not used or changed.
+loop_data_challenge:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Relative to the folder dbt is run from (dbt/): the database sits one level up,
+      # next to fetch_daily_history.py, so the script and dbt share one file.
+      path: ../loop_weather.duckdb
+      schema: main
+      threads: 4
